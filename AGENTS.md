@@ -16,3 +16,9 @@ Namoo 个人主页（namooca.com），Astro 静态站。
 - `pnpm build` 通过。
 - 截图：`~/.config/devin/skills/impeccable/scripts/impeccable shot http://localhost:4322/ --viewport 1440x900,390x844 --full --out .impeccable/review`。
 - 设计检测：`~/.config/devin/skills/impeccable/scripts/impeccable detect --json <改动的文件>`。
+
+## 部署
+- 线上：https://namooca.com（Cloudflare Pages 项目 `namoo-homepage`，账号 nardinmarcus）。`www.namooca.com` 由 Redirect Rule 301 跳转到根域名。
+- `.github/workflows/deploy.yml`：推送到 main、每 6 小时、手动触发，或收到 `repository_dispatch: blog-published` 时，构建后用 wrangler 部署。
+- GitHub 密钥：`CLOUDFLARE_API_TOKEN`（只有 Account → Cloudflare Pages → Edit）、`CLOUDFLARE_ACCOUNT_ID`。本机副本在 `~/.config/namoo/cloudflare-homepage.token`，不要打印或提交。
+- namooca.com 根域名上的 MX 与 SPF 是 Cloudflare 邮件路由，改 DNS 时保留。改动前的完整 DNS 备份：`~/.config/namoo/namooca.com-dns-backup-2026-12-09.*`。
