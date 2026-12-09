@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+<Base title={`页面不存在 · ${site.name}`} path="/404">
+  <section class="wrap nf">
+    <h1 class="serif">这一页不存在。</h1>
+    <p>链接可能写错了，或者这一页已经移走。可以从这里继续：</p>
+    <ul>
+      <li><a class="lin" href="/">回到首页</a></li>
+      <li><a class="lin" href="/#posts">看最近的文章</a></li>
+      <li><a class="lin" href="/#projects">看我做的工具</a></li>
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .nf { padding-top: var(--s-9); }
+  .nf h1 { font-size: var(--t-hero); line-height: 1.12; padding-bottom: var(--s-7); border-bottom: 1px solid var(--rule-strong); }
+  .nf p { margin-top: var(--s-6); font-size: 17px; color: var(--ink-2); }
+  .nf ul { margin-top: var(--s-4); display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-6); font-size: 17px; }
+  .nf li a { display: inline-flex; align-items: center; min-height: 44px; }
+</style>
