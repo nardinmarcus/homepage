@@ -1,72 +1,55 @@
 ---
 import Base from '../layouts/Base.astro';
 import SectionHead from '../components/SectionHead.astro';
-import { site, stats, timeline, bioThirdPerson, projects } from '../data/site';
+import { site, timeline, features, bioThirdPerson, projects } from '../data/site';
 ---
 <Base title={`关于 · ${site.name}`} path="/about/">
   <section class="wrap page-hero">
-    <p class="kick mono"><span class="dot"></span> About · 关于</p>
-    <h1 class="serif">{site.slogan.join('')}</h1>
-    <p class="muted mono upd">更新于 {site.asOf}</p>
+    <h1 class="serif">关于 {site.name}</h1>
   </section>
 
   <section class="sec wrap">
-    <SectionHead no="B1" label="Who · 我是谁" title={['先在自己身上跑通，', '再拿出来给别人用。']} />
+    <SectionHead title="我是谁" />
     <div class="two">
       <div class="prose">
-        <p><span class="drop serif">我</span>是 <b>{site.name}</b>，独立开发者。过去几年从后端开发做到内部工具，再到全职做开源。</p>
-        <p>我做东西只有一个标准：第一次打开就知道怎么用。工具先在自己的工作流里用一段时间，确认真的省事，再整理开源、写成笔记。</p>
-        <p>现在主要在做三类东西：Agent Skills、MCP 服务，以及一组每天都会打开的效率小工具。</p>
+        <p>我是 <b>{site.name}</b>，独立开发者。我把每天反复做的事做成工具，先在自己的工作流里用一段时间，确认真的省事，再拿出来给别人用。</p>
+        <p>现在线上有 {projects.map((p, i) => <>{i > 0 && '、'}<a class="lin" href={p.href}>{p.name}</a></>)}。部分项目开源在 <a class="lin" href={site.github}>GitHub</a>。</p>
+        <p>用 AI 干活的经验，写在 <a class="lin" href={site.blog}>Blogman</a> 上。合作或交流，写信到 <a class="lin" href={`mailto:${site.email}`}>{site.email}</a>。</p>
       </div>
-      <aside class="card">
-        <p class="col-head">供活动 / 媒体引用</p>
+      <aside class="quote">
+        <h2 class="col-head">第三人称简介</h2>
         <p class="bio">{bioThirdPerson}</p>
         <button class="btn-ghost" data-copy={bioThirdPerson} data-done="已复制，可直接粘贴">复制第三人称简介</button>
       </aside>
     </div>
   </section>
 
-  <section class="sec wrap">
-    <SectionHead no="B2" label="Timeline · 经历" title={['一路走来。']} />
-    <ol class="timeline">
-      {timeline.map((t) => <li><span class="num yr">{t.year}</span><div><b class="serif">{t.title}</b><p class="muted">{t.text}</p></div></li>)}
-    </ol>
-  </section>
-
-  <section class="sec wrap">
-    <SectionHead no="B3" label="Facts · 关键数据" title={['数字会变，', '所以标上日期。']} count={`快照 ${site.asOf}`} />
-    <dl class="facts">
-      {stats.map((s) => <div><dt class="num">{s.value}</dt><dd>{s.label}</dd></div>)}
-      <div><dt class="num">{projects.length}</dt><dd>个精选项目在首页</dd></div>
-    </dl>
-  </section>
+  {features.timeline && timeline.length > 0 && (
+    <section class="sec wrap">
+      <SectionHead title="经历" />
+      <ol class="timeline">
+        {timeline.map((t) => <li><span class="num yr">{t.year}</span><div><b class="serif">{t.title}</b><p class="muted">{t.text}</p></div></li>)}
+      </ol>
+    </section>
+  )}
 </Base>
 
 <style>
   .page-hero { padding-top: var(--s-9); }
-  .kick { font-size: var(--t-small); color: var(--ink-3); display: flex; align-items: center; gap: var(--s-2); margin-bottom: var(--s-4); }
-  .kick .dot { vertical-align: 0; }
   .page-hero h1 { font-size: clamp(36px, 5vw, 64px); line-height: 1.2; }
-  .upd { font-size: var(--t-small); margin-top: var(--s-4); }
   .two { display: grid; grid-template-columns: 1.5fr 1fr; gap: var(--s-8); }
-  .prose p { font-size: 17px; line-height: 1.95; color: var(--ink-2); margin-bottom: var(--s-4); }
+  .prose p { font-size: 17px; line-height: 1.95; color: var(--ink-2); margin-bottom: var(--s-4); max-width: 34em; }
   .prose b { color: var(--ink); }
-  .drop { float: left; font-size: 64px; line-height: 1; margin: 6px 12px 0 0; color: var(--ink); }
-  .card { background: var(--paper-2); padding: var(--s-6); align-self: start; }
+  .quote { align-self: start; border-top: 1px solid var(--rule); padding-top: var(--s-4); }
   .col-head { font-size: var(--t-small); font-weight: 700; margin-bottom: var(--s-3); }
   .bio { font-size: 15px; color: var(--ink-2); margin-bottom: var(--s-5); }
   .timeline { border-top: 1px solid var(--rule); }
   .timeline li { display: grid; grid-template-columns: 120px 1fr; gap: var(--s-5); padding: var(--s-5) 0; border-bottom: 1px solid var(--rule); }
   .yr { font-size: 32px; line-height: 1.1; }
-  .timeline li:last-child .yr { color: var(--accent); }
   .timeline b { font-size: 19px; }
-  .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-6); margin: 0; }
-  .facts dt { font-size: var(--t-num); line-height: 1.2; }
-  .facts dd { margin: 0; font-size: var(--t-ui); color: var(--ink-3); }
   @media (max-width: 860px) {
-    .two { grid-template-columns: 1fr; }
+    .two { grid-template-columns: 1fr; gap: var(--s-7); }
     .timeline li { grid-template-columns: 72px 1fr; }
     .yr { font-size: 24px; }
-    .facts { grid-template-columns: 1fr 1fr; }
   }
 </style>

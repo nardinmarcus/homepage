@@ -1,0 +1,193 @@
+{
+  "schema_version": 4,
+  "status": "approved",
+  "target": "route:/",
+  "related_targets": [
+    "route:/about/"
+  ],
+  "mode": "extend",
+  "incumbent_exists": true,
+  "foundation_state": "implicit",
+  "reference_mode": "named",
+  "references": [
+    {
+      "id": "qiaomu-ai",
+      "kind": "extracted",
+      "role": "primary",
+      "selection_source": "user",
+      "source": "https://www.qiaomu.ai/",
+      "artifact": "references/qiaomu-ai/DESIGN.reference.md",
+      "sha256": "5d58dca05bef30e3d8bbcf0a2ac4444b5546c2f1db9c6154a234026e6c22a6ff"
+    },
+    {
+      "id": "guizang-ai",
+      "kind": "extracted",
+      "role": "contrast",
+      "selection_source": "user",
+      "source": "https://www.guizang.ai/",
+      "artifact": "references/guizang-ai/DESIGN.reference.md",
+      "sha256": "e0ba757a68b3f658a22f76a678adfc36256595ad913f68ac6642af304b881312"
+    }
+  ],
+  "visitor_mode": "persuade",
+  "dials": {
+    "variance": 5,
+    "motion": 2,
+    "density": 6
+  },
+  "directions": [
+    {
+      "id": "A",
+      "name": "原型，打磨版",
+      "thesis": "保留原型的报纸骨架，把数字列换成最新文章，内容全部换成真实信息。",
+      "hard_constraint": "明色纸白印刷感，结构沿用原型",
+      "baseline": true,
+      "structure": {
+        "archetype": "incumbent-shell",
+        "source": "incumbent",
+        "fingerprint": {
+          "opening": "报头日期线与吸顶导航，下接两行衬线口号，再分左右两栏：左为自我介绍与主按钮，右为最新一篇文章",
+          "body": "电脑端双栏文章列表（日期与分类在上、标题在下），然后是三列项目行，然后是现在与关于并排",
+          "navigation": "吸顶横向导航：首页、文章、项目、现在、关于",
+          "ending": "联系页脚：邮箱、GitHub、X 与复制第三人称简介",
+          "responsive": "双栏首屏、双栏文章列表和并排区块按源码顺序堆成单栏，项目行变成两行"
+        }
+      },
+      "axes": {
+        "typography": "Noto Serif SC 700 标题配系统无衬线正文，Newsreader 日期",
+        "color": "纸白、墨、朱红小点",
+        "layout": "报纸式双栏首屏、双栏文章列表加顺序区块"
+      },
+      "foundation": {
+        "typography": "Noto Serif SC 700 标题；系统无衬线正文 16px 行高 1.75；Newsreader 日期",
+        "color": "#fff 纸、#141414 墨、#c23a2b 朱红只用于小点和悬停箭头；暗色主题沿用原型",
+        "spacing": "原型刻度 4–128px，区块间距 72–128px",
+        "shape": "直角，1px 细线，标题上方一根实线",
+        "depth": "平面，无阴影",
+        "layout": "1200px 容器，首屏 1.1:1 双栏",
+        "components": "黑底直角主按钮、细下划线链接、双栏文章列表、三列项目行、复制简介按钮",
+        "imagery": "不用图，只用文字与朱红小点",
+        "motion": "下划线与颜色过渡 .16s，reduced-motion 下关闭",
+        "accessibility": "原型已满足 AA；按钮高 48px"
+      }
+    },
+    {
+      "id": "B",
+      "name": "值班台账",
+      "thesis": "首屏不讲口号，直接摊开五个工具此刻的线上状态，人跟在作品后面出场。",
+      "hard_constraint": "深色高密度仪表，等宽承载所有元数据",
+      "baseline": false,
+      "structure": {
+        "archetype": "status-ledger",
+        "source": "custom",
+        "fingerprint": {
+          "opening": "一行身份说明后紧跟全宽工具台账：五行，每行名称、用途、状态词、域名",
+          "body": "台账下方是两列文章台账（日期、分类、标题），再下是现在的交接记录",
+          "navigation": "无吸顶导航栏，只在台账上方放一行等宽命令式锚点索引",
+          "ending": "最后一行台账即联系方式，附上次检查时间",
+          "responsive": "台账每行折成两行：名称与状态词同行，用途与域名在下；状态词始终右对齐"
+        }
+      },
+      "axes": {
+        "typography": "等宽主导元数据，衬线只用于名字与文章标题",
+        "color": "深色仪表默认，信号绿只表示在线",
+        "layout": "全宽台账表格"
+      },
+      "foundation": {
+        "typography": "衬线（Noto Serif SC）只用于 Namoo 与文章标题；SF Mono 等宽用于状态、域名、日期、分类；正文系统无衬线 15px",
+        "color": "#101211 底、#e7e5dd 墨、#8a8a84 次墨、#2a2d2b 线；#7bc47f 信号绿只用于「在线」；明色为次主题",
+        "spacing": "8px 节奏，台账行高 44px，区块间距 48–64px",
+        "shape": "直角，1px 横线，列间 1px 竖线",
+        "depth": "平面，行悬停提亮背景一级",
+        "layout": "全宽台账，四列：名称 / 用途 / 状态 / 域名",
+        "components": "台账行、状态点加状态词、等宽锚点索引、文章台账行",
+        "imagery": "不用图，状态点是唯一图形",
+        "motion": "行悬停背景 .16s，状态点不闪烁",
+        "accessibility": "正文对比 ≥ 7:1；状态同时给文字；Radio 显示「未接入监测」"
+      }
+    },
+    {
+      "id": "C",
+      "name": "对开书页",
+      "thesis": "像翻开一本书：左页是人，固定不动；右页是写下的文章和做出的工具，一直往下读。",
+      "hard_constraint": "暖纸印刷质感，衬线主导阅读，靛蓝为唯一强调",
+      "baseline": false,
+      "structure": {
+        "archetype": "split-studio",
+        "source": "curated",
+        "fingerprint": {
+          "opening": "左栏固定：大号 Namoo、一段简介、联系方式；右栏第一屏是最新文章导读",
+          "body": "右栏连续流：其余文章，然后五个工具条目，然后现在",
+          "navigation": "左栏竖向章节导航，滚动时高亮当前章节",
+          "ending": "无页脚；右栏以「现在」收尾，联系方式一直在左栏",
+          "responsive": "左栏变成顶部紧凑块，导航变成横向可滑动吸顶条，右栏内容接在下方"
+        }
+      },
+      "axes": {
+        "typography": "宋体主导正文与标题，无衬线只用于界面标签",
+        "color": "暖纸色加靛蓝墨",
+        "layout": "5/12 固定左栏加 7/12 滚动右栏"
+      },
+      "foundation": {
+        "typography": "Songti SC / Noto Serif SC 用于标题与正文，正文 16px 行高 1.85；系统无衬线 12–13px 只用于导航和元数据",
+        "color": "#f3eee4 暖纸、#1d1b17 墨、#6b665c 次墨、#ddd5c5 线；#2f3e8f 靛蓝只用于链接与当前章节",
+        "spacing": "左栏宽松 48px 内边距，右栏段距 1.2em，条目间 24px",
+        "shape": "直角，只有一根中缝竖线分栏",
+        "depth": "平面，纸色统一",
+        "layout": "5/12 + 7/12 双栏，左栏 position: sticky",
+        "components": "竖向章节导航（当前态）、首篇导读、工具条目、复制简介文字按钮",
+        "imagery": "不用图，可选首字下沉",
+        "motion": "导航当前态切换 .16s",
+        "accessibility": "靛蓝在暖纸上 ≥ 7:1；窄屏左栏不固定；导航目标 ≥ 44px"
+      }
+    },
+    {
+      "id": "D",
+      "name": "目录页",
+      "thesis": "首屏就是一本刊物的目录：五章，每章一行，点哪章去哪章。",
+      "hard_constraint": "严格单色，不设强调色，只靠字号与字重分层",
+      "baseline": false,
+      "structure": {
+        "archetype": "index-first",
+        "source": "curated",
+        "fingerprint": {
+          "opening": "一行小字刊头后是五行超大衬线目录：章号、章名、右侧一句预览",
+          "body": "各章依次展开，章号放在左页边，章内是文章、工具、现在、关于的条目",
+          "navigation": "目录本身就是导航，各章页眉带返回目录链接",
+          "ending": "版权页：构建日期、llms.txt、RSS、源码与联系方式",
+          "responsive": "目录行把预览折到章名下方，页边章号移到章名上方"
+        }
+      },
+      "axes": {
+        "typography": "超大衬线 900 目录行配细无衬线正文",
+        "color": "严格单色灰阶",
+        "layout": "单栏目录首屏加页边章号"
+      },
+      "foundation": {
+        "typography": "Noto Serif SC 900 目录行 56px（窄屏 28px）；章内标题 700；正文系统无衬线 15px 字重 400；不用等宽",
+        "color": "#fafaf8 纸、#111 墨、#6e6e6e 次墨、#d8d8d4 线；无强调色",
+        "spacing": "目录行上下 20px，章间 96px，章内条目 16px",
+        "shape": "直角，章与章之间 2px 粗线，条目 1px 细线",
+        "depth": "平面",
+        "layout": "单栏，左页边 64px 放章号",
+        "components": "目录行（章号、章名、预览、箭头）、章节页眉、条目行、版权页",
+        "imagery": "不用图，章号即图形",
+        "motion": "目录行悬停下划线与箭头变墨色 .16s，无位移",
+        "accessibility": "单色高对比；目录行整行可点，高度 ≥ 56px"
+      }
+    }
+  ],
+  "design_contract": {
+    "action": "codify",
+    "artifact": "DESIGN.proposed.md"
+  },
+  "artifacts": {
+    "design_read": "design-read.md",
+    "design_foundation": "design-foundation.md",
+    "reference_brief": "reference-brief.md",
+    "preview": "index.html",
+    "selection": "selection.json",
+    "surface_brief": "surface-brief.md",
+    "design_contract": "DESIGN.proposed.md"
+  }
+}

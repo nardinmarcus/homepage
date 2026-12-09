@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "direction_id": "A",
+  "direction_name": "原型，打磨版",
+  "dials": {
+    "variance": 5,
+    "motion": 2,
+    "density": 6
+  },
+  "adjustments": "整体来看，A和B还不错。文章列表在电脑端可以参考B里面的双栏布局方式。",
+  "source": "user",
+  "approved_at": "2026-12-09T16:45:29.365Z"
+}

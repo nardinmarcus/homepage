@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Namoo 主页 · 四个方向</title>
+<style>
+:root {
+  --page-bg: #e9e8e4;
+  --page-ink: #1a1a1a;
+  --page-ink-2: #5c5c5c;
+  --page-rule: #cfcdc7;
+  --cjk-serif: "Noto Serif SC", "Songti SC", STSong, serif;
+  --latin-serif: "Newsreader", "Noto Serif SC", "Songti SC", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page-bg); color: var(--page-ink); font: 14px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4, p, ol, ul, dl, dd { margin: 0; }
+ol, ul { padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+
+.page-head { max-width: 1480px; margin: 0 auto; padding: 32px 24px 8px; }
+.page-head h1 { font: 700 22px/1.3 var(--cjk-serif); }
+.page-head p { color: var(--page-ink-2); margin-top: 6px; max-width: 60em; }
+.grid { max-width: 1480px; margin: 0 auto; padding: 16px 24px 64px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+@media (max-width: 1100px) { .grid { grid-template-columns: 1fr; } }
+.cell { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.label { font: 600 13px/1.4 var(--sans); color: var(--page-ink-2); }
+.label b { color: var(--page-ink); font-size: 15px; margin-right: 6px; }
+.mock { container-type: inline-size; overflow: hidden; border: 1px solid var(--page-rule); height: 760px; overflow-y: auto; }
+.summary { background: #f6f5f2; border: 1px solid var(--page-rule); padding: 12px 14px; font-size: 12.5px; line-height: 1.65; color: #333; }
+.summary h4 { font: 700 12px/1.4 var(--sans); letter-spacing: .04em; color: var(--page-ink-2); margin-bottom: 6px; }
+.summary dl { display: grid; grid-template-columns: 4.5em 1fr; gap: 2px 10px; }
+.summary dt { color: var(--page-ink-2); }
+.state-tag { display: inline-block; font: 600 10px/1 var(--sans); letter-spacing: .04em; padding: 3px 5px; border: 1px dashed currentColor; opacity: .75; margin-left: 6px; vertical-align: middle; white-space: nowrap; }
+.tbc { font: 500 10px/1 var(--sans); padding: 2px 4px; border: 1px solid currentColor; opacity: .6; margin-left: 6px; vertical-align: middle; white-space: nowrap; }
+
+/* ================= A 原型，打磨版 ================= */
+.A { --a-paper: #ffffff; --a-ink: #141414; --a-ink-2: #474747; --a-ink-3: #767676; --a-rule: #e4e3df; --a-accent: #c23a2b;
+  background: var(--a-paper); color: var(--a-ink); font: 400 14px/1.75 var(--sans); }
+.A .mast { display: flex; justify-content: space-between; padding: 8px 28px; font: 11px/1.4 var(--latin-serif); color: var(--a-ink-3); border-bottom: 1px solid var(--a-rule); }
+.A .nav { position: sticky; top: 0; z-index: 2; background: var(--a-paper); display: flex; justify-content: space-between; align-items: center; padding: 0 28px; height: 46px; border-bottom: 1px solid var(--a-ink); }
+.A .nav b { font: 700 17px/1 var(--cjk-serif); }
+.A .nav ul { display: flex; gap: 18px; font-size: 13px; }
+.A .nav li[aria-current] { font-weight: 700; }
+.A .wrap { padding: 0 28px; }
+.A .hero h2 { font: 700 40px/1.15 var(--cjk-serif); padding: 34px 0 22px; border-bottom: 1px solid var(--a-ink); }
+.A .hero-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px; padding: 20px 0 8px; }
+.A .intro p { color: var(--a-ink-2); font-size: 14.5px; }
+.A .intro b { color: var(--a-ink); }
+.A .lin { text-decoration: underline; text-decoration-color: #b4b4b4; text-underline-offset: .22em; }
+.A .btn { display: inline-flex; align-items: center; height: 44px; padding: 0 18px; margin-top: 16px; background: var(--a-ink); color: var(--a-paper); font-weight: 600; font-size: 13px; }
+.A .latest { border-left: 1px solid var(--a-rule); padding-left: 22px; }
+.A .kicker { font: 700 12px/1.4 var(--sans); display: flex; justify-content: space-between; margin-bottom: 8px; }
+.A .kicker i { font-style: normal; font-weight: 400; color: var(--a-ink-3); font-family: var(--latin-serif); }
+.A .latest h3 { font: 700 19px/1.45 var(--cjk-serif); }
+.A .latest p { color: var(--a-ink-3); font-size: 12px; margin-top: 6px; }
+.A .sec { padding-top: 40px; }
+.A .sh { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--a-ink); padding-top: 10px; margin-bottom: 8px; }
+.A .sh h3 { font: 700 22px/1.3 var(--cjk-serif); }
+.A .sh a { font-size: 12px; font-weight: 600; }
+.A .posts { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; }
+.A .posts li { padding: 11px 0; border-bottom: 1px solid var(--a-rule); }
+.A .idx { color: var(--a-ink-3); font: 12px/1.9 var(--mono); }
+.A .posts h4 { font: 700 15px/1.5 var(--cjk-serif); margin-top: 3px; }
+.A .meta { font: 11px/1.5 var(--latin-serif); color: var(--a-ink-3); }
+.A .pr { display: grid; grid-template-columns: 1fr 1.5fr 20px; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--a-rule); }
+.A .pr h4 { font: 700 16px/1.35 var(--cjk-serif); }
+.A .pr span { font-size: 11px; color: var(--a-ink-3); }
+.A .pr p { font-size: 13px; color: var(--a-ink-2); }
+.A .pr .arr { color: var(--a-ink-3); }
+.A .pr.is-hover h4 { text-decoration: underline; text-underline-offset: .22em; }
+.A .pr.is-hover .arr { color: var(--a-accent); }
+.A .now-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 24px; }
+.A .now li { display: grid; grid-template-columns: 20px 1fr; padding: 8px 0; border-bottom: 1px solid var(--a-rule); font-size: 13px; }
+.A .now li span { color: var(--a-accent); font-family: var(--mono); }
+.A .about p { color: var(--a-ink-2); font-size: 13.5px; }
+.A .ghost { display: inline-flex; align-items: center; height: 44px; padding: 0 12px; border: 1px solid var(--a-ink); font-size: 12px; margin-top: 12px; }
+.A .foot { margin-top: 40px; border-top: 1px solid var(--a-ink); padding: 16px 28px 28px; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 13px; }
+.A .foot b { font-family: var(--cjk-serif); margin-right: auto; }
+.A .dot { display: inline-block; width: 6px; height: 6px; background: var(--a-accent); margin-right: 6px; vertical-align: 2px; }
+@container (max-width: 560px) {
+  .A .hero h2 { font-size: 30px; }
+  .A .hero-grid, .A .now-grid, .A .posts { grid-template-columns: 1fr; }
+  .A .latest { border-left: 0; padding-left: 0; border-top: 1px solid var(--a-rule); padding-top: 14px; }
+  .A .pr { grid-template-columns: 1fr 20px; gap: 4px 12px; }
+  .A .pr p { grid-column: 1; grid-row: 2; }
+  .A .nav ul { gap: 12px; overflow-x: auto; }
+}
+
+/* ================= B 值班台账 ================= */
+.B { --b-bg: #101211; --b-bg-2: #171a18; --b-ink: #e7e5dd; --b-ink-2: #b3b1a9; --b-ink-3: #8a8a84; --b-rule: #2a2d2b; --b-ok: #7bc47f;
+  background: var(--b-bg); color: var(--b-ink); font: 400 13.5px/1.6 var(--sans); }
+.B .top { padding: 26px 28px 0; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.B .top h2 { font: 700 26px/1.2 var(--cjk-serif); }
+.B .top p { color: var(--b-ink-2); font-size: 13px; margin-top: 4px; }
+.B .theme { font: 11px/1 var(--mono); color: var(--b-ink-3); border: 1px solid var(--b-rule); padding: 8px 10px; white-space: nowrap; }
+.B .idxnav { margin: 18px 28px 0; display: flex; flex-wrap: wrap; gap: 4px 18px; font: 12px/1 var(--mono); color: var(--b-ink-3); padding: 12px 0; border-top: 1px solid var(--b-rule); border-bottom: 1px solid var(--b-rule); }
+.B .idxnav a { color: var(--b-ink); }
+.B .idxnav a::before { content: "/"; color: var(--b-ink-3); margin-right: 2px; }
+.B .ledger { margin: 0 28px; }
+.B .lh, .B .row { display: grid; grid-template-columns: 112px 1fr 104px 160px; align-items: center; column-gap: 0; }
+.B .lh { font: 10.5px/1 var(--mono); color: var(--b-ink-3); letter-spacing: .06em; padding: 14px 0 8px; border-bottom: 1px solid var(--b-rule); }
+.B .row { min-height: 48px; border-bottom: 1px solid var(--b-rule); }
+.B .row > * { padding: 10px 12px 10px 0; }
+.B .row > * + * { border-left: 1px solid var(--b-rule); padding-left: 12px; }
+.B .lh > * + * { padding-left: 12px; }
+.B .row h3 { font: 700 14.5px/1.3 var(--cjk-serif); }
+.B .row p { color: var(--b-ink-2); font-size: 12.5px; line-height: 1.5; }
+.B .st { font: 12px/1 var(--mono); white-space: nowrap; }
+.B .st::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 7px; vertical-align: 0; background: var(--b-ok); }
+.B .st.off { color: var(--b-ink-3); }
+.B .st.off::before { background: transparent; border: 1px solid var(--b-ink-3); }
+.B .dom { font: 11.5px/1.3 var(--mono); color: var(--b-ink-2); word-break: break-all; }
+.B .row.is-hover { background: var(--b-bg-2); }
+.B .checked { margin: 8px 28px 0; font: 11px/1.5 var(--mono); color: var(--b-ink-3); }
+.B .blk { margin: 40px 28px 0; }
+.B .bh { display: flex; justify-content: space-between; font: 11px/1 var(--mono); color: var(--b-ink-3); letter-spacing: .06em; padding-bottom: 8px; border-bottom: 1px solid var(--b-ink); }
+.B .bh b { color: var(--b-ink); font-weight: 600; }
+.B .posts { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; }
+.B .posts li { padding: 11px 0; border-bottom: 1px solid var(--b-rule); }
+.B .posts .m { font: 11px/1.4 var(--mono); color: var(--b-ink-3); }
+.B .posts h4 { font: 700 14px/1.5 var(--cjk-serif); margin-top: 3px; }
+.B .log li { display: grid; grid-template-columns: 96px 1fr; padding: 9px 0; border-bottom: 1px solid var(--b-rule); font-size: 13px; }
+.B .log span { font: 11.5px/1.7 var(--mono); color: var(--b-ink-3); }
+.B .contact { margin: 40px 28px 28px; border-top: 1px solid var(--b-ink); }
+.B .contact .row { grid-template-columns: 112px 1fr; }
+.B .contact a { font: 12.5px/1.4 var(--mono); text-decoration: underline; text-decoration-color: var(--b-ink-3); text-underline-offset: .25em; margin-right: 16px; }
+@container (max-width: 560px) {
+  .B .lh { display: none; }
+  .B .row { grid-template-columns: 1fr auto; grid-template-areas: "n s" "d d" "u u"; padding: 10px 0; }
+  .B .row > * { padding: 0; border-left: 0 !important; padding-left: 0 !important; }
+  .B .row h3 { grid-area: n; }
+  .B .row .st { grid-area: s; justify-self: end; }
+  .B .row p { grid-area: d; margin-top: 4px; }
+  .B .row .dom { grid-area: u; margin-top: 2px; }
+  .B .posts { grid-template-columns: 1fr; }
+  .B .contact .row { grid-template-columns: 1fr; grid-template-areas: none; }
+}
+
+/* ================= C 对开书页 ================= */
+.C { --c-paper: #f3eee4; --c-ink: #1d1b17; --c-ink-2: #4a463e; --c-ink-3: #6b665c; --c-rule: #ddd5c5; --c-indigo: #2f3e8f;
+  background: var(--c-paper); color: var(--c-ink); font: 400 14.5px/1.85 var(--cjk-serif); }
+.C .spread { display: grid; grid-template-columns: 5fr 7fr; min-height: 100%; }
+.C .left { position: sticky; top: 0; align-self: start; height: 758px; padding: 32px 26px; border-right: 1px solid var(--c-ink); display: flex; flex-direction: column; }
+.C .left h2 { font: 700 44px/1 var(--cjk-serif); letter-spacing: .01em; }
+.C .left .dom { font: 12px/1.4 var(--sans); color: var(--c-ink-3); margin-top: 8px; }
+.C .bio { margin-top: 20px; color: var(--c-ink-2); font-size: 14px; }
+.C .toc { margin-top: 26px; font: 13px/1 var(--sans); }
+.C .toc a { display: flex; align-items: center; min-height: 40px; border-top: 1px solid var(--c-rule); color: var(--c-ink-2); }
+.C .toc a[aria-current] { color: var(--c-indigo); font-weight: 600; }
+.C .toc a[aria-current]::before { content: ""; width: 14px; height: 1px; background: var(--c-indigo); margin-right: 8px; }
+.C .reach { margin-top: auto; font: 12.5px/1.9 var(--sans); }
+.C .reach a { color: var(--c-indigo); text-decoration: underline; text-underline-offset: .22em; text-decoration-thickness: 1px; }
+.C .copy { margin-top: 10px; font: 600 12px/1 var(--sans); color: var(--c-ink); min-height: 44px; display: inline-flex; align-items: center; border-bottom: 1px solid var(--c-ink); }
+.C .right { padding: 32px 30px 40px; }
+.C .chap { font: 600 11px/1 var(--sans); letter-spacing: .12em; color: var(--c-ink-3); margin-bottom: 14px; }
+.C .lead h3 { font: 700 25px/1.4 var(--cjk-serif); }
+.C .lead .m { font: 12px/1.5 var(--sans); color: var(--c-ink-3); margin-top: 10px; }
+.C .lead p.t { margin-top: 10px; color: var(--c-ink-2); }
+.C .gap { height: 1px; background: var(--c-rule); margin: 26px 0; }
+.C .list li { padding: 12px 0; border-bottom: 1px solid var(--c-rule); }
+.C .list h4 { font: 600 15.5px/1.55 var(--cjk-serif); }
+.C .list .m { font: 11.5px/1.5 var(--sans); color: var(--c-ink-3); }
+.C .more { font: 600 12px/1 var(--sans); color: var(--c-indigo); display: inline-flex; align-items: center; min-height: 40px; }
+.C .tools li { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 12px 0; border-bottom: 1px solid var(--c-rule); }
+.C .tools h4 { font: 700 16px/1.4 var(--cjk-serif); }
+.C .tools .u { font: 11.5px/1.6 var(--sans); color: var(--c-indigo); }
+.C .tools p { grid-column: 1 / -1; color: var(--c-ink-2); font-size: 13.5px; line-height: 1.75; }
+.C .now li { padding: 6px 0; color: var(--c-ink-2); }
+.C .now li::before { content: "—"; color: var(--c-indigo); margin-right: 8px; }
+@container (max-width: 560px) {
+  .C .spread { grid-template-columns: 1fr; }
+  .C .left { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--c-ink); padding: 24px 20px 0; }
+  .C .left h2 { font-size: 34px; }
+  .C .toc { display: flex; gap: 18px; overflow-x: auto; margin: 16px -20px 0; padding: 0 20px; border-top: 1px solid var(--c-rule); position: sticky; top: 0; background: var(--c-paper); }
+  .C .toc a { border-top: 0; min-height: 44px; white-space: nowrap; }
+  .C .toc a[aria-current]::before { display: none; }
+  .C .toc a[aria-current] { box-shadow: inset 0 -2px 0 var(--c-indigo); }
+  .C .reach { margin-top: 12px; padding-bottom: 14px; }
+  .C .right { padding: 24px 20px 32px; }
+}
+
+/* ================= D 目录页 ================= */
+.D { --d-paper: #fafaf8; --d-ink: #111111; --d-ink-2: #3d3d3d; --d-ink-3: #6e6e6e; --d-rule: #d8d8d4;
+  background: var(--d-paper); color: var(--d-ink); font: 400 14px/1.75 var(--sans); }
+.D .colophon-top { display: flex; justify-content: space-between; padding: 14px 28px; font-size: 12px; color: var(--d-ink-3); border-bottom: 1px solid var(--d-rule); }
+.D .colophon-top b { color: var(--d-ink); font-family: var(--cjk-serif); font-weight: 700; }
+.D .toc { padding: 10px 28px 28px; }
+.D .toc a { display: grid; grid-template-columns: 44px auto 1fr 20px; align-items: baseline; gap: 14px; padding: 16px 0; border-bottom: 2px solid var(--d-ink); }
+.D .toc .no { font: 400 13px/1 var(--latin-serif); color: var(--d-ink-3); }
+.D .toc .ch { font: 900 46px/1.05 var(--cjk-serif); letter-spacing: .02em; }
+.D .toc .pv { font-size: 12.5px; color: var(--d-ink-3); line-height: 1.5; justify-self: end; text-align: right; max-width: 22em; }
+.D .toc .ar { color: var(--d-rule); font-size: 16px; }
+.D .toc a.is-hover .ch { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .14em; }
+.D .toc a.is-hover .ar { color: var(--d-ink); }
+.D .chapter { display: grid; grid-template-columns: 64px 1fr; padding: 48px 28px 0; }
+.D .margin { font: 400 28px/1 var(--latin-serif); color: var(--d-ink-3); }
+.D .ch-head { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid var(--d-ink); padding-bottom: 8px; }
+.D .ch-head h3 { font: 900 26px/1.2 var(--cjk-serif); }
+.D .ch-head a { font-size: 12px; color: var(--d-ink-3); text-decoration: underline; text-underline-offset: .22em; }
+.D .items li { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; padding: 12px 0; border-bottom: 1px solid var(--d-rule); }
+.D .items h4 { font: 700 15px/1.5 var(--cjk-serif); }
+.D .items .m { font-size: 11.5px; color: var(--d-ink-3); white-space: nowrap; }
+.D .items p { grid-column: 1 / -1; font-size: 13px; color: var(--d-ink-2); }
+.D .end { margin: 56px 28px 28px; border-top: 2px solid var(--d-ink); padding-top: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 24px; font-size: 12px; color: var(--d-ink-3); }
+.D .end b { color: var(--d-ink); font-family: var(--cjk-serif); font-size: 14px; grid-column: 1 / -1; }
+.D .end a { color: var(--d-ink); text-decoration: underline; text-underline-offset: .22em; }
+@container (max-width: 560px) {
+  .D .toc a { grid-template-columns: 1fr 20px; gap: 4px 12px; }
+  .D .toc .no { grid-column: 1 / -1; }
+  .D .toc .ch { font-size: 30px; }
+  .D .toc .pv { grid-column: 1; justify-self: start; text-align: left; }
+  .D .toc .ar { grid-row: 2; grid-column: 2; }
+  .D .chapter { grid-template-columns: 1fr; }
+  .D .margin { font-size: 18px; margin-bottom: 6px; }
+  .D .end { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body data-namoo-design-preview data-variance="5" data-motion="2" data-density="6">
+
+<header class="page-head">
+  <h1>Namoo 个人主页 · 首页四个方向</h1>
+  <p>内容全部是真实数据：6 篇 Blogman 文章（RSS，2026-12-09）、你指定的 5 个工具及其仓库简介、Pulse 实测状态。标「待确认」的是口号、经历和「现在」，还没有真实内容。每个方向稿里有一个虚线框标出的交互状态。窄屏效果：把浏览器缩到 1100px 以下变成单列，再缩到约 600px 可以看到每个方向的手机变形。</p>
+</header>
+
+<main class="grid">
+
+<!-- ===================== A ===================== -->
+<div class="cell">
+<div class="label"><b>A</b>原型，打磨版（基线）</div>
+<article class="mock A" data-design-option="A" data-design-name="原型，打磨版" data-baseline="true" data-structure-archetype="incumbent-shell">
+  <div class="mast"><span>2026 年 12 月 9 日 · 星期三</span><span>namooca.com</span></div>
+  <nav class="nav"><b>Namoo</b><ul><li aria-current="page">首页</li><li>文章</li><li>项目</li><li>现在</li><li>关于</li></ul></nav>
+  <section class="hero wrap">
+    <h2>把手上的活，<br>做成趁手的工具。<span class="tbc">口号待确认</span></h2>
+    <div class="hero-grid">
+      <div class="intro">
+        <p>我是 <b>Namoo</b>，独立开发者。我把每天反复做的事做成工具：<a class="lin" href="#">QuickShare</a>、<a class="lin" href="#">Namoo Reader</a> 和 <a class="lin" href="#">Radio</a> 都在线上，再把用 AI 干活的经验写成文章。</p>
+        <a class="btn" href="#">看看我做的工具 →</a>
+      </div>
+      <div class="latest">
+        <p class="kicker"><span>最新文章</span><i>09.20 · AI工具</i></p>
+        <h3>不写文章，不写代码，Jev 这样的 AI 有什么用？</h3>
+        <p>blog.namooca.com</p>
+      </div>
+    </div>
+  </section>
+  <section class="sec wrap">
+    <div class="sh"><h3>文章</h3><a href="#">全部文章 →</a></div>
+    <ol class="posts">
+      <li><p class="meta">2026.09.20 · AI工具</p><h4>不写文章，不写代码，Jev 这样的 AI 有什么用？</h4></li>
+      <li><p class="meta">2026.09.15 · AI资讯</p><h4>1.51 亿次交互，七家中国 AI Lab，Anthropic 抛出史上最大蒸馏指控</h4></li>
+      <li><p class="meta">2026.09.09 · AI教程</p><h4>AI 多写了一份计划，活儿就干得更好吗？</h4></li>
+      <li><p class="meta">2026.09.09 · AI教程</p><h4>模型一直升级，你给 agent 搭的脚手架正在白烧钱</h4></li>
+      <li><p class="meta">2026.08.27 · AI教程</p><h4>三个月 938 个会话，我考古了自己，顺便把 Pi 的 session 命令讲透</h4></li>
+      <li><p class="meta">2026.08.23 · AI工具</p><h4>我用嘴巴指挥 ChatGPT，结果有点上头</h4></li>
+    </ol>
+  </section>
+  <section class="sec wrap">
+    <div class="sh"><h3>项目</h3><a href="#">GitHub →</a></div>
+    <ul>
+      <li class="pr"><div><h4>Blogman</h4><span>博客平台 · 开源</span></div><p>开源自托管博客平台，整套跑在 Cloudflare 上：所见即所得编辑器、AI 写作辅助、主题系统。</p><span class="arr">↗</span></li>
+      <li class="pr is-hover"><div><h4>QuickShare <span class="state-tag">悬停态</span></h4><span>分享工具 · 开源</span></div><p>粘贴代码，一键分享。</p><span class="arr">↗</span></li>
+      <li class="pr"><div><h4>Namoo Reader</h4><span>阅读 · 开源</span></div><p>中文 RSS 阅读工作台：订阅源、双语翻译、风格改写。</p><span class="arr">↗</span></li>
+      <li class="pr"><div><h4>Icon</h4><span>图标 · 技术预览</span></div><p>一张图或一段短文本，在浏览器里编译成 Android、iOS、Web 平台图标包。</p><span class="arr">↗</span></li>
+      <li class="pr"><div><h4>Radio</h4><span>收音机</span></div><p>手机和电脑都能用的私人收音机：真实电台发现、播放、收藏与云同步。</p><span class="arr">↗</span></li>
+    </ul>
+  </section>
+  <section class="sec wrap">
+    <div class="sh"><h3>现在 · 关于</h3><a href="#">关于我 →</a></div>
+    <div class="now-grid">
+      <ol class="now"><li><span>1</span>搭这个个人主页<span class="tbc">待确认</span></li><li><span>2</span>近况条目由你提供</li></ol>
+      <div class="about"><p>经历时间线待你提供，方向稿不编造。</p><button class="ghost">已复制，可直接粘贴 <span class="state-tag">点击后状态</span></button></div>
+    </div>
+  </section>
+  <footer class="foot"><b><span class="dot"></span>联系 Namoo</b><a class="lin" href="#">GitHub @nardinmarcus</a><a class="lin" href="#">X @nardinmarcus</a><a class="lin" href="#">邮箱待提供</a></footer>
+</article>
+<section class="summary" data-design-structure="A"><h4>结构指纹 · incumbent-shell</h4><dl><dt>开场</dt><dd>报头日期线 + 吸顶导航 → 两行口号 → 左介绍与主按钮 / 右最新文章（取代原来的数字列）</dd><dt>主体</dt><dd>双栏文章列表（日期分类在上、标题在下，借自 B）→ 三列项目行 → 现在与关于并排</dd><dt>导航</dt><dd>吸顶横向导航</dd><dt>结尾</dt><dd>联系页脚</dd><dt>窄屏</dt><dd>双栏按顺序堆叠，项目行变两行</dd></dl></section>
+<section class="summary" data-design-foundation="A"><h4>系统签名</h4><dl><dt>字体</dt><dd>Noto Serif SC 700 标题，系统无衬线正文，Newsreader 日期</dd><dt>颜色</dt><dd>纸白 #fff、墨 #141414、朱红 #c23a2b 只用于小点和悬停箭头</dd><dt>形状</dt><dd>直角、1px 细线、无阴影</dd><dt>动效</dt><dd>下划线与颜色过渡 .16s</dd><dt>风险</dt><dd>和 qiaomu.ai 的骨架仍然最接近</dd></dl></section>
+</div>
+
+<!-- ===================== B ===================== -->
+<div class="cell">
+<div class="label"><b>B</b>值班台账</div>
+<article class="mock B" data-design-option="B" data-design-name="值班台账" data-structure-archetype="status-ledger">
+  <div class="top"><div><h2>Namoo</h2><p>独立开发者。下面是我做的五个工具，和它们此刻的样子。</p></div><span class="theme">暗 / 明</span></div>
+  <nav class="idxnav"><a href="#">工具</a><a href="#">文章</a><a href="#">现在</a><a href="#">关于</a><a href="#">联系</a></nav>
+  <div class="ledger">
+    <div class="lh"><span>工具</span><span>做什么</span><span>状态</span><span>地址</span></div>
+    <div class="row"><h3>Blogman</h3><p>开源自托管博客平台，整套跑在 Cloudflare 上</p><span class="st">在线</span><span class="dom">blog.namooca.com</span></div>
+    <div class="row is-hover"><h3>QuickShare</h3><p>粘贴代码，一键分享 <span class="state-tag">悬停态</span></p><span class="st">在线</span><span class="dom">quickshare.namooca.com</span></div>
+    <div class="row"><h3>Namoo Reader</h3><p>中文 RSS 阅读工作台：订阅、双语翻译、风格改写</p><span class="st">在线</span><span class="dom">rss.namooca.com</span></div>
+    <div class="row"><h3>Icon</h3><p>在浏览器里把一张图编译成各平台图标包</p><span class="st">在线</span><span class="dom">icon.namooca.com</span></div>
+    <div class="row"><h3>Radio</h3><p>手机和电脑都能用的私人收音机</p><span class="st off">未接入监测</span><span class="dom">radio.namooca.com</span></div>
+  </div>
+  <p class="checked">状态来自 pulse.namooca.com · 快照 12-10 00:30（实现时构建时取数） · 首屏只放状态词，可用率在详情页</p>
+  <section class="blk">
+    <div class="bh"><b>文章</b><span>blog.namooca.com →</span></div>
+    <ol class="posts">
+      <li><p class="m">09-20 · AI工具</p><h4>不写文章，不写代码，Jev 这样的 AI 有什么用？</h4></li>
+      <li><p class="m">09-15 · AI资讯</p><h4>1.51 亿次交互，七家中国 AI Lab，Anthropic 抛出史上最大蒸馏指控</h4></li>
+      <li><p class="m">09-09 · AI教程</p><h4>AI 多写了一份计划，活儿就干得更好吗？</h4></li>
+      <li><p class="m">09-09 · AI教程</p><h4>模型一直升级，你给 agent 搭的脚手架正在白烧钱</h4></li>
+      <li><p class="m">08-27 · AI教程</p><h4>三个月 938 个会话，我考古了自己，顺便把 Pi 的 session 命令讲透</h4></li>
+      <li><p class="m">08-23 · AI工具</p><h4>我用嘴巴指挥 ChatGPT，结果有点上头</h4></li>
+    </ol>
+  </section>
+  <section class="blk">
+    <div class="bh"><b>现在 · 交接记录</b><span>更新于 12-09</span></div>
+    <ol class="log"><li><span>12-09</span><p>搭这个个人主页<span class="tbc">待确认</span></p></li><li><span>—</span><p>近况条目由你提供</p></li></ol>
+  </section>
+  <div class="contact"><div class="row"><h3>联系</h3><p><a href="#">github/nardinmarcus</a><a href="#">x/nardinmarcus</a><a href="#">邮箱待提供</a></p></div></div>
+</article>
+<section class="summary" data-design-structure="B"><h4>结构指纹 · status-ledger</h4><dl><dt>开场</dt><dd>一行身份 → 全宽工具台账（名称 / 用途 / 状态词 / 域名），没有口号</dd><dt>主体</dt><dd>两列文章台账 → 现在的交接记录</dd><dt>导航</dt><dd>无导航栏，一行等宽锚点索引</dd><dt>结尾</dt><dd>台账最后一行就是联系方式</dd><dt>窄屏</dt><dd>每行折两行，状态词始终右对齐</dd></dl></section>
+<section class="summary" data-design-foundation="B"><h4>系统签名</h4><dl><dt>字体</dt><dd>衬线只用于名字和文章标题；状态、域名、日期全用等宽</dd><dt>颜色</dt><dd>深色默认 #101211 / 墨 #e7e5dd；信号绿 #7bc47f 只表示在线，明色为次主题</dd><dt>形状</dt><dd>直角、横线 + 列间竖线</dd><dt>动效</dt><dd>行悬停背景提亮 .16s，状态点不闪</dd><dt>取舍</dt><dd>离 qiaomu 最远；依赖 Pulse，Radio 要显示「未接入监测」</dd></dl></section>
+</div>
+
+<!-- ===================== C ===================== -->
+<div class="cell">
+<div class="label"><b>C</b>对开书页</div>
+<article class="mock C" data-design-option="C" data-design-name="对开书页" data-structure-archetype="split-studio">
+  <div class="spread">
+    <aside class="left">
+      <h2>Namoo</h2>
+      <p class="dom">namooca.com</p>
+      <p class="bio">独立开发者。把每天反复做的事做成工具，再把用 AI 干活的经验写成文章。<span class="tbc">简介待确认</span></p>
+      <nav class="toc"><a href="#" aria-current="true">文章 <span class="state-tag">当前章节</span></a><a href="#">工具</a><a href="#">现在</a><a href="#">关于</a></nav>
+      <div class="reach">
+        <a href="#">GitHub</a> · <a href="#">X</a> · 邮箱待提供<br>
+        <button class="copy">复制第三人称简介</button>
+      </div>
+    </aside>
+    <div class="right">
+      <p class="chap">文章 · BLOGMAN</p>
+      <div class="lead">
+        <h3>不写文章，不写代码，Jev 这样的 AI 有什么用？</h3>
+        <p class="m">2026 年 9 月 20 日 · AI工具</p>
+      </div>
+      <ol class="list" style="margin-top:14px">
+        <li><h4>1.51 亿次交互，七家中国 AI Lab，Anthropic 抛出史上最大蒸馏指控</h4><p class="m">09.15 · AI资讯</p></li>
+        <li><h4>AI 多写了一份计划，活儿就干得更好吗？</h4><p class="m">09.09 · AI教程</p></li>
+        <li><h4>模型一直升级，你给 agent 搭的脚手架正在白烧钱</h4><p class="m">09.09 · AI教程</p></li>
+        <li><h4>三个月 938 个会话，我考古了自己，顺便把 Pi 的 session 命令讲透</h4><p class="m">08.27 · AI教程</p></li>
+      </ol>
+      <a class="more" href="#">在 blog.namooca.com 读全部 →</a>
+      <div class="gap"></div>
+      <p class="chap">工具</p>
+      <ul class="tools">
+        <li><h4>Blogman</h4><span class="u">blog.namooca.com ↗</span><p>开源自托管博客平台，整套跑在 Cloudflare 上：所见即所得编辑器、AI 写作辅助、主题系统。</p></li>
+        <li><h4>QuickShare</h4><span class="u">quickshare ↗</span><p>粘贴代码，一键分享。</p></li>
+        <li><h4>Namoo Reader</h4><span class="u">rss ↗</span><p>中文 RSS 阅读工作台：订阅源、双语翻译、风格改写。</p></li>
+        <li><h4>Icon</h4><span class="u">icon ↗</span><p>一张图或一段短文本，在浏览器里编译成 Android、iOS、Web 平台图标包。</p></li>
+        <li><h4>Radio</h4><span class="u">radio ↗</span><p>手机和电脑都能用的私人收音机：真实电台发现、播放、收藏与云同步。</p></li>
+      </ul>
+      <div class="gap"></div>
+      <p class="chap">现在</p>
+      <ul class="now"><li>搭这个个人主页<span class="tbc">待确认</span></li><li>近况条目由你提供</li></ul>
+    </div>
+  </div>
+</article>
+<section class="summary" data-design-structure="C"><h4>结构指纹 · split-studio</h4><dl><dt>开场</dt><dd>左栏固定：大号 Namoo、简介、联系；右栏第一屏是最新文章导读</dd><dt>主体</dt><dd>右栏连续流：文章 → 工具 → 现在</dd><dt>导航</dt><dd>左栏竖向章节导航，滚动时高亮当前章节</dd><dt>结尾</dt><dd>无页脚，联系方式始终在左栏</dd><dt>窄屏</dt><dd>左栏变顶部块，导航变横向吸顶条</dd></dl></section>
+<section class="summary" data-design-foundation="C"><h4>系统签名</h4><dl><dt>字体</dt><dd>宋体主导：标题和正文都用衬线，行高 1.85；无衬线只用于导航与元数据</dd><dt>颜色</dt><dd>暖纸 #f3eee4、墨 #1d1b17、靛蓝 #2f3e8f 只用于链接与当前章节</dd><dt>形状</dt><dd>直角，只有一根中缝竖线</dd><dt>动效</dt><dd>导航当前态切换 .16s</dd><dt>取舍</dt><dd>文章读者最舒服；工具排在文章之后</dd></dl></section>
+</div>
+
+<!-- ===================== D ===================== -->
+<div class="cell">
+<div class="label"><b>D</b>目录页</div>
+<article class="mock D" data-design-option="D" data-design-name="目录页" data-structure-archetype="index-first">
+  <div class="colophon-top"><span><b>Namoo</b> · 独立开发者，做工具，也写文章</span><span>namooca.com</span></div>
+  <nav class="toc">
+    <a href="#"><span class="no">一</span><span class="ch">文章</span><span class="pv">最近一篇：不写文章，不写代码，Jev 这样的 AI 有什么用？</span><span class="ar">→</span></a>
+    <a href="#" class="is-hover"><span class="no">二</span><span class="ch">工具</span><span class="pv">Blogman、QuickShare、Namoo Reader、Icon、Radio <span class="state-tag">悬停态</span></span><span class="ar">→</span></a>
+    <a href="#"><span class="no">三</span><span class="ch">现在</span><span class="pv">最近在做什么<span class="tbc">待确认</span></span><span class="ar">→</span></a>
+    <a href="#"><span class="no">四</span><span class="ch">关于</span><span class="pv">经历与第三人称简介</span><span class="ar">→</span></a>
+    <a href="#"><span class="no">五</span><span class="ch">联系</span><span class="pv">GitHub、X @nardinmarcus</span><span class="ar">→</span></a>
+  </nav>
+  <section class="chapter">
+    <span class="margin">一</span>
+    <div>
+      <div class="ch-head"><h3>文章</h3><a href="#">回到目录</a></div>
+      <ul class="items">
+        <li><h4>不写文章，不写代码，Jev 这样的 AI 有什么用？</h4><span class="m">09.20 · AI工具</span></li>
+        <li><h4>1.51 亿次交互，七家中国 AI Lab，Anthropic 抛出史上最大蒸馏指控</h4><span class="m">09.15 · AI资讯</span></li>
+        <li><h4>AI 多写了一份计划，活儿就干得更好吗？</h4><span class="m">09.09 · AI教程</span></li>
+        <li><h4>我用嘴巴指挥 ChatGPT，结果有点上头</h4><span class="m">08.23 · AI工具</span></li>
+      </ul>
+    </div>
+  </section>
+  <section class="chapter">
+    <span class="margin">二</span>
+    <div>
+      <div class="ch-head"><h3>工具</h3><a href="#">回到目录</a></div>
+      <ul class="items">
+        <li><h4>Blogman</h4><span class="m">blog.namooca.com ↗</span><p>开源自托管博客平台，整套跑在 Cloudflare 上：所见即所得编辑器、AI 写作辅助、主题系统。</p></li>
+        <li><h4>QuickShare</h4><span class="m">quickshare.namooca.com ↗</span><p>粘贴代码，一键分享。</p></li>
+        <li><h4>Namoo Reader</h4><span class="m">rss.namooca.com ↗</span><p>中文 RSS 阅读工作台：订阅源、双语翻译、风格改写。</p></li>
+        <li><h4>Icon</h4><span class="m">icon.namooca.com ↗</span><p>一张图或一段短文本，在浏览器里编译成各平台图标包。</p></li>
+        <li><h4>Radio</h4><span class="m">radio.namooca.com ↗</span><p>手机和电脑都能用的私人收音机。</p></li>
+      </ul>
+    </div>
+  </section>
+  <footer class="end"><b>版权页</b><span>构建于 2026-12-09</span><span><a href="#">llms.txt</a> · <a href="#">RSS</a></span><span><a href="#">GitHub @nardinmarcus</a></span><span><a href="#">X @nardinmarcus</a> · 邮箱待提供</span></footer>
+</article>
+<section class="summary" data-design-structure="D"><h4>结构指纹 · index-first</h4><dl><dt>开场</dt><dd>一行刊头 → 五行超大衬线目录：章号、章名、一句预览</dd><dt>主体</dt><dd>各章依次展开，章号放在左页边</dd><dt>导航</dt><dd>目录本身就是导航，章页眉带「回到目录」</dd><dt>结尾</dt><dd>版权页：构建日期、llms.txt、RSS、联系</dd><dt>窄屏</dt><dd>预览折到章名下方，页边章号移到上方</dd></dl></section>
+<section class="summary" data-design-foundation="D"><h4>系统签名</h4><dl><dt>字体</dt><dd>Noto Serif SC 900 超大目录行，细无衬线正文，不用等宽</dd><dt>颜色</dt><dd>严格单色：纸 #fafaf8、墨 #111、次墨 #6e6e6e，没有强调色</dd><dt>形状</dt><dd>直角，章间 2px 粗线，条目 1px 细线</dd><dt>动效</dt><dd>目录行悬停下划线，箭头变墨色，无位移</dd><dt>取舍</dt><dd>首屏最安静，但第一眼看不到工具在做什么</dd></dl></section>
+</div>
+
+</main>
+</body>
+</html>

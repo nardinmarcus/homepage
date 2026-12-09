@@ -1,65 +1,57 @@
 ---
 import Base from '../layouts/Base.astro';
 import SectionHead from '../components/SectionHead.astro';
-import { site, stats, projects, projectTotal, posts, notes, now, timeline, bioThirdPerson, readMinutes } from '../data/site';
-const md = (s: string) => s.slice(5).replace('-', '.');
+import { site, projects, hostOf, now, timeline, features, bioThirdPerson } from '../data/site';
+import { posts, ymd } from '../data/posts';
+const latest = posts[0];
+const list = posts.slice(0, 6);
 ---
 <Base path="/">
-  <!-- Hero -->
   <section class="hero wrap">
     <h1 class="serif">{site.slogan[0]}<br />{site.slogan[1]}</h1>
-    <hr class="rule" />
     <div class="hero-grid">
       <div class="intro">
         <p>
           我是 <b>{site.name}</b>，独立开发者。我把每天反复做的事做成工具：
-          <a class="lin" href="#projects">QuickShare</a>、<a class="lin" href="#projects">Namoo Skills</a> 和
-          <a class="lin" href="#projects">Project MCP</a>，全部开源，再把踩过的坑写成笔记。
+          <a class="lin" href="https://quickshare.namooca.com">QuickShare</a>、<a class="lin" href="https://rss.namooca.com">Namoo Reader</a> 和
+          <a class="lin" href="https://radio.namooca.com">Radio</a> 都在线上，再把用 AI 干活的经验写成文章。
         </p>
-        <div class="cta">
-          <a class="btn" href="#projects">看看我做的工具 <span aria-hidden="true">→</span></a>
-          <a class="more" href="#contents">读最新笔记 →</a>
-        </div>
+        <a class="btn" href="#projects">看看我做的工具 <span aria-hidden="true">→</span></a>
       </div>
-      <div class="stats">
-        <dl>
-          {stats.map((s) => <div class="stat"><dt class="num">{s.value}</dt><dd>{s.label}</dd></div>)}
-        </dl>
-        <p class="asof mono">截至 {site.asOf}</p>
-      </div>
+      {latest ? (
+        <a class="latest" href={latest.link}>
+          <h2 class="serif">{latest.title}</h2>
+          <p class="meta">最新文章 · <span class="num">{ymd(latest.date)}</span> · {latest.category}</p>
+        </a>
+      ) : (
+        <a class="latest" href={site.blog}>
+          <h2 class="serif">去 Blogman 读我的文章</h2>
+          <p class="meta">blog.namooca.com</p>
+        </a>
+      )}
     </div>
   </section>
 
-  <!-- A1 本期目录 -->
-  <section class="sec wrap" id="contents">
-    <SectionHead no="A1" label="Contents · 本期目录" title={['最近写下的，', '都是跑通之后的事。']} count={`${posts.length} / 38`} more={{ href: '#', text: '全部笔记' }} />
-    <div class="contents">
+  <section class="sec wrap" aria-labelledby="posts">
+    <SectionHead id="posts" title="文章" more={{ href: site.blog, text: '全部文章' }} />
+    {list.length ? (
       <ol class="posts">
-        {posts.map((p, i) => (
+        {list.map((p) => (
           <li>
-            <a href={p.href} class="post">
-              <span class="mono idx">{String(i + 1).padStart(2, '0')}</span>
-              <div>
-                <h3 class="serif">{p.title}</h3>
-                <p class="excerpt">{p.excerpt}</p>
-                <p class="meta mono">{p.date} · {p.tag} · {readMinutes(p.chars)} 分钟</p>
-              </div>
+            <a href={p.link} class="post">
+              <p class="meta"><span class="num">{ymd(p.date)}</span> · {p.category}</p>
+              <h3 class="serif">{p.title}</h3>
             </a>
           </li>
         ))}
       </ol>
-      <aside class="notes">
-        <div class="col-head"><span>随想</span><a class="more" href="#">全部 →</a></div>
-        <ul>
-          {notes.map((n) => <li><time class="mono">{md(n.date)}</time><p>{n.text}</p></li>)}
-        </ul>
-      </aside>
-    </div>
+    ) : (
+      <p class="empty">文章暂时取不到，<a class="lin" href={site.blog}>去 blog.namooca.com 看看 →</a></p>
+    )}
   </section>
 
-  <!-- A2 项目 -->
-  <section class="sec wrap" id="projects">
-    <SectionHead no="A2" label="Projects · 项目" title={['我每天在用的，', '也是我做出来的。']} count={`${projects.length} / ${projectTotal}`} more={{ href: '#', text: `全部 ${projectTotal} 个项目` }} />
+  <section class="sec wrap" aria-labelledby="projects">
+    <SectionHead id="projects" title="项目" more={{ href: site.github, text: 'GitHub' }} />
     <ul class="projects">
       {projects.map((p) => (
         <li>
@@ -68,7 +60,10 @@ const md = (s: string) => s.slice(5).replace('-', '.');
               <h3 class="serif">{p.name}</h3>
               <span class="muted">{p.cat}{p.tag && <> · {p.tag}</>}</span>
             </div>
-            <p>{p.desc}</p>
+            <div class="pr-desc">
+              <p>{p.desc}</p>
+              <span class="host">{hostOf(p.href)}</span>
+            </div>
             <span class="arrow" aria-hidden="true">↗</span>
           </a>
         </li>
@@ -76,19 +71,20 @@ const md = (s: string) => s.slice(5).replace('-', '.');
     </ul>
   </section>
 
-  <!-- A3 现在 + 关于 -->
-  <section class="sec wrap" id="now">
-    <SectionHead no="A3" label="Now · 现在" title={['不追风口，', '只做手上真用得着的。']} more={{ href: '/about/', text: '关于我' }} />
+  <section class="sec wrap" aria-labelledby="now">
+    <SectionHead id="now" title="现在 · 关于" more={{ href: '/about/', text: '关于我' }} />
     <div class="now-grid">
       <div class="now">
-        <p class="col-head"><span>最近在做</span><span class="mono muted">更新于 {now.updated}</span></p>
-        <ol>{now.items.map((t, i) => <li><span class="mono idx">{i + 1}</span>{t}</li>)}</ol>
+        <p class="col-head"><span>正在重点做</span><span class="muted">更新于 <span class="num">{now.updated}</span></span></p>
+        <ol>{now.items.map((t, i) => <li><span class="idx num">{i + 1}</span>{t}</li>)}</ol>
       </div>
       <div class="about">
-        <p class="lead"><span class="drop serif">我</span>是 <b>{site.name}</b>，独立开发者。相信好工具不是功能多，而是第一次打开就知道怎么用。这里的每个项目都先在自己的工作流里跑过，再拿出来给别人用。</p>
-        <ol class="timeline">
-          {timeline.map((t) => <li><span class="num yr">{t.year}</span><div><b>{t.title}</b><span class="muted"> · {t.text}</span></div></li>)}
-        </ol>
+        <p class="lead">我是 <b>{site.name}</b>。这里的每个工具都先在自己的工作流里用过一段时间，确认真的省事，再拿出来给别人用。踩过的坑和用 AI 干活的方法，写在 <a class="lin" href={site.blog}>Blogman</a> 上。</p>
+        {features.timeline && timeline.length > 0 && (
+          <ol class="timeline">
+            {timeline.map((t) => <li><span class="num yr">{t.year}</span><div><b>{t.title}</b><span class="muted"> · {t.text}</span></div></li>)}
+          </ol>
+        )}
         <button class="btn-ghost" data-copy={bioThirdPerson} data-done="已复制，可直接粘贴">复制第三人称简介</button>
       </div>
     </div>
@@ -97,58 +93,51 @@ const md = (s: string) => s.slice(5).replace('-', '.');
 
 <style>
   .hero { padding-top: var(--s-9); }
-  .hero h1 { font-size: var(--t-hero); line-height: 1.12; letter-spacing: .01em; margin-bottom: var(--s-7); }
+  .hero h1 { font-size: var(--t-hero); line-height: 1.12; letter-spacing: .01em; padding-bottom: var(--s-7); border-bottom: 1px solid var(--rule-strong); }
   .hero-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: var(--s-8); padding-top: var(--s-6); }
   .intro p { font-size: 17px; line-height: 1.9; color: var(--ink-2); max-width: 34em; }
   .intro b { color: var(--ink); }
-  .cta { display: flex; align-items: center; gap: var(--s-6); margin-top: var(--s-6); }
-  .stats dl { margin: 0; display: grid; grid-template-columns: auto 1fr; align-items: baseline; column-gap: var(--s-5); }
-  .stat { display: contents; }
-  .stat dt { font-size: var(--t-num); line-height: 1.25; }
-  .stat dd { margin: 0; font-size: var(--t-ui); color: var(--ink-3); }
-  .asof { font-size: var(--t-micro); color: var(--ink-3); margin-top: var(--s-3); }
+  .intro .btn { margin-top: var(--s-6); }
+  .latest { display: block; align-self: start; border-left: 1px solid var(--rule); padding-left: var(--s-6); }
+  .latest h2 { font-size: clamp(19px, 1.8vw, 22px); line-height: 1.5; text-wrap: balance; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: .25em; text-decoration-thickness: 1px; transition: text-decoration-color var(--fast) var(--ease); }
+  .latest:hover h2 { text-decoration-color: var(--ink); }
+  .latest .meta { margin-top: var(--s-3); }
 
-  .contents { display: grid; grid-template-columns: 2fr 1fr; gap: var(--s-8); }
-  .post { display: grid; grid-template-columns: 40px 1fr; padding: var(--s-5) 0; border-bottom: 1px solid var(--rule); }
-  .posts li:first-child .post { padding-top: 0; }
-  .idx { font-size: var(--t-small); color: var(--ink-3); padding-top: 4px; }
-  .post h3 { font-size: var(--t-h3); line-height: 1.5; margin-bottom: var(--s-2); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: .25em; transition: text-decoration-color var(--fast) var(--ease); }
+  .meta { font-size: var(--t-small); color: var(--ink-3); }
+  .posts { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--s-7); }
+  .post { display: block; padding: var(--s-4) 0; border-bottom: 1px solid var(--rule); height: 100%; }
+  .post h3 { font-size: 17px; line-height: 1.55; margin-top: var(--s-1); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: .25em; text-decoration-thickness: 1px; transition: text-decoration-color var(--fast) var(--ease); }
   .post:hover h3 { text-decoration-color: var(--ink); }
-  .excerpt { font-size: 15px; color: var(--ink-2); }
-  .meta { font-size: var(--t-micro); color: var(--ink-3); margin-top: var(--s-2); }
-  .notes { border-left: 1px solid var(--rule); padding-left: var(--s-6); }
-  .col-head { display: flex; justify-content: space-between; align-items: baseline; font-size: var(--t-small); font-weight: 700; margin-bottom: var(--s-4); }
-  .notes li { padding: var(--s-4) 0; border-bottom: 1px solid var(--rule); font-size: 15px; }
-  .notes li:first-child { padding-top: 0; }
-  .notes time { display: block; font-size: var(--t-micro); color: var(--ink-3); margin-bottom: var(--s-1); }
+  .empty { color: var(--ink-2); padding: var(--s-5) 0; border-bottom: 1px solid var(--rule); }
 
   .projects { border-top: 1px solid var(--rule); }
-  .pr { display: grid; grid-template-columns: 1fr 1.4fr 32px; gap: var(--s-6); align-items: start; padding: var(--s-5) 0; border-bottom: 1px solid var(--rule); }
-  .pr h3 { font-size: 22px; line-height: 1.3; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: .22em; transition: text-decoration-color var(--fast) var(--ease); }
+  .pr { display: grid; grid-template-columns: 1fr 1.6fr 32px; gap: var(--s-6); align-items: start; padding: var(--s-5) 0; border-bottom: 1px solid var(--rule); }
+  .pr h3 { font-size: 22px; line-height: 1.3; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: .22em; text-decoration-thickness: 1px; transition: text-decoration-color var(--fast) var(--ease); }
   .pr:hover h3 { text-decoration-color: var(--ink); }
   .pr-name span { font-size: var(--t-small); }
-  .pr p { font-size: 15px; color: var(--ink-2); }
+  .pr-desc p { font-size: 15px; color: var(--ink-2); }
+  .host { display: block; margin-top: var(--s-1); font-size: var(--t-small); color: var(--ink-3); }
   .arrow { justify-self: end; color: var(--ink-3); transition: color var(--fast) var(--ease); }
   .pr:hover .arrow { color: var(--accent); }
 
-  .now-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: var(--s-8); }
-  .now ol li { display: grid; grid-template-columns: 28px 1fr; padding: var(--s-3) 0; border-bottom: 1px solid var(--rule); font-size: 15px; }
-  .now .idx { color: var(--accent); padding-top: 2px; }
-  .lead { font-size: 17px; line-height: 1.9; color: var(--ink-2); }
+  .now-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: var(--s-8); }
+  .col-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-4); font-size: var(--t-small); font-weight: 700; padding-bottom: var(--s-3); border-bottom: 1px solid var(--rule); }
+  .col-head .muted { font-weight: 400; }
+  .now li { display: grid; grid-template-columns: 28px 1fr; padding: var(--s-3) 0; border-bottom: 1px solid var(--rule); font-size: 15px; }
+  .now .idx { color: var(--accent); }
+  .lead { font-size: 17px; line-height: 1.9; color: var(--ink-2); margin-bottom: var(--s-5); }
   .lead b { color: var(--ink); }
-  .drop { float: left; font-size: 64px; line-height: 1; margin: 6px 12px 0 0; color: var(--ink); }
-  .timeline { margin: var(--s-6) 0; border-left: 1px solid var(--rule-strong); }
-  .timeline li { display: grid; grid-template-columns: 64px 1fr; gap: var(--s-3); padding: var(--s-2) 0 var(--s-2) var(--s-4); font-size: 15px; position: relative; }
-  .timeline li::before { content: ''; position: absolute; left: -3px; top: 17px; width: 5px; height: 5px; background: var(--paper); border: 1px solid var(--ink); }
-  .timeline li:last-child::before { background: var(--accent); border-color: var(--accent); }
+  .timeline { margin-bottom: var(--s-6); border-left: 1px solid var(--rule-strong); }
+  .timeline li { display: grid; grid-template-columns: 64px 1fr; gap: var(--s-3); padding: var(--s-2) 0 var(--s-2) var(--s-4); font-size: 15px; }
   .yr { font-size: 18px; }
 
   @media (max-width: 860px) {
     .hero { padding-top: var(--s-7); }
-    .hero-grid, .contents, .now-grid { grid-template-columns: 1fr; gap: var(--s-7); }
-    .notes { border-left: 0; padding-left: 0; }
+    .hero-grid, .posts, .now-grid { grid-template-columns: 1fr; gap: var(--s-7); }
+    .posts { gap: 0; }
+    .latest { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule); padding-top: var(--s-5); }
     .pr { grid-template-columns: 1fr 24px; gap: var(--s-2) var(--s-4); }
-    .pr p { grid-column: 1; grid-row: 2; }
+    .pr-desc { grid-column: 1; grid-row: 2; }
     .arrow { grid-row: 1; grid-column: 2; }
   }
 </style>
