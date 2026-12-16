@@ -1,11 +1,11 @@
 name: Deploy
 
-# 推送、每天定时、手动或 Blogman 发文时重建，让首页的文章列表跟上 RSS
+# 推送、每 6 小时定时、手动或 Blogman 发文时重建，让首页的文章列表跟上 RSS
 on:
   push:
     branches: [main]
   schedule:
-    - cron: '0 */6 * * *'
+    - cron: '17 */6 * * *'  # 避开整点：GitHub 整点负载高，定时任务常被延迟或丢弃
   workflow_dispatch:
   repository_dispatch:
     types: [blog-published]
