@@ -18,7 +18,7 @@ export const site = {
 export const features = { timeline: false };
 
 export const bioThirdPerson =
-  'Namoo，独立开发者，做了一组自己每天在用的线上工具：博客平台 Blogman、代码分享工具 QuickShare、RSS 阅读工作台 Namoo Reader、图标编译器 Icon 和私人收音机 Radio。在 blog.namooca.com 写用 AI 干活的经验。';
+  'Namoo，独立开发者，做了一组自己每天在用的线上工具：博客平台 Blogman、代码分享工具 QuickShare、RSS 阅读工作台 Namoo Reader、图标编译器 Icon、私人收音机 Radio 和中文词云工具 Wordcloud。在 blog.namooca.com 写用 AI 干活的经验。';
 
 export type TimelineItem = { year: string; title: string; text: string };
 export const timeline: TimelineItem[] = [];
@@ -30,6 +30,7 @@ export const projects: Project[] = [
   { name: 'Namoo Reader', cat: '阅读', tag: '开源', href: 'https://rss.namooca.com', desc: '中文 RSS 阅读工作台：订阅源、双语翻译、风格改写。' },
   { name: 'Icon', cat: '图标', tag: '技术预览', href: 'https://icon.namooca.com', desc: '一张图或一段短文本，在浏览器里编译成 Android、iOS、Web 平台图标包。' },
   { name: 'Radio', cat: '收音机', href: 'https://radio.namooca.com', desc: '手机和电脑都能用的私人收音机：真实电台发现、播放、收藏与云同步。' },
+  { name: 'Wordcloud', cat: '词云', href: 'https://wordcloud.namooca.com', desc: '做中文词云：放进词表或文章，挑个样子接着改，导出图片、网页或视频。' },
 ];
 export const hostOf = (href: string) => new URL(href).host;
 

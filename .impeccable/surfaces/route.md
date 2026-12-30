@@ -28,12 +28,13 @@ Structural fingerprint:
 
 ## Evidence and real content
 - 文章：`https://blog.namooca.com/feed.xml`（RSS 2.0），构建时抓取。2026-12-09 实测 6 篇，首屏右栏放最新 1 篇，文章区双栏放最近 6 篇（含首屏那篇，保持双栏偶数）。日期按北京时间显示。分类原样使用（AI工具、AI教程、AI资讯）。
-- 精选项目（按此顺序，只放这 5 个）：
+- 精选项目（按此顺序，只放这 6 个；Wordcloud 由用户 2026-12-30 加入）：
   - Blogman · blog.namooca.com · 开源（公开仓库 nardinmarcus/blogman）· 开源自托管博客平台，整套跑在 Cloudflare 上：所见即所得编辑器、AI 写作辅助、主题系统。
   - QuickShare · quickshare.namooca.com · 开源 · 粘贴代码，一键分享。
   - Namoo Reader · rss.namooca.com · 开源（nardinmarcus/rssreader）· 中文 RSS 阅读工作台：订阅源、双语翻译、风格改写。
   - Icon · icon.namooca.com · 私有仓库，只给站点 · 一张图或一段短文本，在浏览器里编译成 Android、iOS、Web 平台图标包；标「技术预览」。
   - Radio · radio.namooca.com · 私有仓库，只给站点 · 手机和电脑都能用的私人收音机：真实电台发现、播放、收藏与云同步。
+  - Wordcloud · wordcloud.namooca.com · 私有仓库，只给站点 · 做中文词云：放进词表或文章，挑个样子接着改，导出图片、网页或视频。
 - 其余 9 个对外站点不出现。私有仓库不给 GitHub 链接。
 - 联系：GitHub `nardinmarcus`、X `nardinmarcus`、邮箱 `namoocasas@gmail.com`（用户 2026-12-09 确认公开）。
 - 口号：「把手上的活，做成趁手的工具。」（用户 2026-12-09 确认保留）。
