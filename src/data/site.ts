@@ -36,11 +36,12 @@ export const hostOf = (href: string) => new URL(href).host;
 
 // 「现在」：正在重点做的项目，每个一句话，几个月更新一次
 export const now = {
-  updated: '2026-12-09',
+  updated: '2026-12-30',
   items: [
     'Blogman：一个整套跑在 Cloudflare 上的开源博客平台，写作、AI 辅助和主题都在里面。',
     'QuickShare：把一段代码或一个网页粘贴进去，马上得到一个能分享的链接。',
     'Namoo Reader：一个中文 RSS 阅读工作台，订阅、翻译、改写都在一处完成。',
+    'Wordcloud：一个中文词云工具，放进词表或文章就能看到几十种样子，挑一张接着改。',
     '这个主页：把我做的工具和写的文章放在同一个地方。',
   ],
 };

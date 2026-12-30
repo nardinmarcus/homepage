@@ -38,7 +38,7 @@ Structural fingerprint:
 - 其余 9 个对外站点不出现。私有仓库不给 GitHub 链接。
 - 联系：GitHub `nardinmarcus`、X `nardinmarcus`、邮箱 `namoocasas@gmail.com`（用户 2026-12-09 确认公开）。
 - 口号：「把手上的活，做成趁手的工具。」（用户 2026-12-09 确认保留）。
-- 「现在」：按 2026-11 至 12 月的 GitHub 提交起草，用户可改。
+- 「现在」：按 2026-11 至 12 月的 GitHub 提交起草，用户可改；Wordcloud 由用户 2026-12-30 加入。
 - 经历时间线：功能保留但先不上，由 `src/data/site.ts` 的 `features.timeline` 开关控制，数据为空时不渲染。
 
 ## Fidelity and calibration
